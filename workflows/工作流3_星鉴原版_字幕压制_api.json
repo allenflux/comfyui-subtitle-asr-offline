@@ -1,0 +1,17 @@
+{
+ "1": {
+  "class_type": "SARender",
+  "_meta": {
+   "title": "字幕压制（星鉴原版）"
+  },
+  "inputs": {
+   "video_url": "",
+   "cues_json": "",
+   "font_size": "medium",
+   "font": "sans",
+   "cover_mode": "none",
+   "filename_prefix": "subtitle_render/render",
+   "cover_region": ""
+  }
+ }
+}

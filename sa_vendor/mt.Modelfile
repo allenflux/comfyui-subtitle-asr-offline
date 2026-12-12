@@ -1,0 +1,8 @@
+FROM /models/PanShi-MT-1.0/PanShi-MT-1.0.gguf
+
+TEMPLATE """{{ if .System }}<|startoftext|>{{ .System }}<|extra_4|>{{ end }}{{ if .Prompt }}<|startoftext|>{{ .Prompt }}<|extra_0|>{{ end }}{{ .Response }}<|eos|>"""
+
+PARAMETER stop "<|startoftext|>"
+PARAMETER stop "<|extra_4|>"
+PARAMETER stop "<|extra_0|>"
+PARAMETER stop "<|eos|>"

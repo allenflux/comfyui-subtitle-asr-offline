@@ -1,0 +1,171 @@
+{
+ "last_node_id": 3,
+ "last_link_id": 3,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "SubtitleLoadCues",
+   "pos": [
+    40,
+    120
+   ],
+   "size": [
+    380,
+    260
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "title": "加载字幕条目（API cues）",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "字幕",
+     "type": "SUBTITLES",
+     "links": [
+      1,
+      2
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SubtitleLoadCues"
+   },
+   "widgets_values": [
+    "",
+    "zh",
+    ""
+   ]
+  },
+  {
+   "id": 2,
+   "type": "SATranslate",
+   "pos": [
+    460,
+    120
+   ],
+   "size": [
+    380,
+    160
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "title": "字幕翻译（星鉴原版）",
+   "inputs": [
+    {
+     "name": "subtitles",
+     "type": "SUBTITLES",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "译文",
+     "type": "SUBTITLE_TRANSLATIONS",
+     "links": [
+      3
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SATranslate"
+   },
+   "widgets_values": [
+    "en,ja",
+    "PanShi-MT-1.0",
+    true,
+    "",
+    "",
+    false,
+    ""
+   ]
+  },
+  {
+   "id": 3,
+   "type": "SubtitleResult",
+   "pos": [
+    900,
+    120
+   ],
+   "size": [
+    360,
+    130
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "title": "字幕结果打包（API JSON）",
+   "inputs": [
+    {
+     "name": "subtitles",
+     "type": "SUBTITLES",
+     "link": 2
+    },
+    {
+     "name": "translations",
+     "type": "SUBTITLE_TRANSLATIONS",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "result_json",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SubtitleResult"
+   },
+   "widgets_values": [
+    "translate",
+    "subtitle/translate"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "SUBTITLES"
+  ],
+  [
+   2,
+   1,
+   0,
+   3,
+   0,
+   "SUBTITLES"
+  ],
+  [
+   3,
+   2,
+   0,
+   3,
+   1,
+   "SUBTITLE_TRANSLATIONS"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.8,
+   "offset": [
+    0,
+    0
+   ]
+  },
+  "info": {
+   "title": "字幕翻译（cues → 译文，星鉴原版）"
+  }
+ },
+ "version": 0.4
+}

@@ -1,0 +1,73 @@
+{
+ "1": {
+  "class_type": "SASubtitleRecognize",
+  "_meta": {
+   "title": "字幕识别（星鉴原版）"
+  },
+  "inputs": {
+   "url": "",
+   "media_type": "video_url",
+   "source_language": "zh",
+   "hotwords": "",
+   "asr_model": "PanShi-ASR-2.0",
+   "vad_model": "PanShi-VAD-1.0",
+   "aligner_model": "PanShi-Align-1.0",
+   "skip_silence": true,
+   "silence_threshold": "-40dB",
+   "min_silence_s": 0.8,
+   "speech_pad_ms": 250,
+   "min_speech_ms": 350,
+   "merge_gap_ms": 3000,
+   "max_cue_duration_ms": 7000,
+   "max_cue_gap_ms": 400,
+   "max_chars": 38,
+   "unload_after": true,
+   "subtitle_source": "auto",
+   "source_cues": "",
+   "speakers": false,
+   "num_speakers": 0,
+   "speaker_model": "PanShi-Speaker-1.0",
+   "gap_fill_min_ms": 1500,
+   "hotword_correction": true,
+   "merge_sentences": false,
+   "language_mismatch": "flag"
+  }
+ },
+ "3": {
+  "class_type": "SATranslate",
+  "_meta": {
+   "title": "字幕翻译（星鉴原版）"
+  },
+  "inputs": {
+   "target_languages": "en,ja",
+   "mt_model": "PanShi-MT-1.0",
+   "unload_after": true,
+   "glossary": "",
+   "reference": "",
+   "fit_duration": false,
+   "speech_rates": "",
+   "subtitles": [
+    "1",
+    0
+   ]
+  }
+ },
+ "4": {
+  "class_type": "SubtitleResult",
+  "_meta": {
+   "title": "字幕结果打包（API JSON）"
+  },
+  "inputs": {
+   "mode": "subtitle",
+   "filename_prefix": "subtitle/result",
+   "subtitles": [
+    "1",
+    0
+   ],
+   "translations": [
+    "3",
+    0
+   ]
+  }
+ }
+}

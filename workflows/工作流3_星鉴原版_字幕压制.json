@@ -1,0 +1,59 @@
+{
+ "last_node_id": 1,
+ "last_link_id": 0,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "SARender",
+   "pos": [
+    40,
+    120
+   ],
+   "size": [
+    420,
+    360
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "title": "字幕压制（星鉴原版）",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "result_json",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SARender"
+   },
+   "widgets_values": [
+    "",
+    "",
+    "medium",
+    "sans",
+    "none",
+    "subtitle_render/render",
+    ""
+   ]
+  }
+ ],
+ "links": [],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.8,
+   "offset": [
+    0,
+    0
+   ]
+  },
+  "info": {
+   "title": "字幕压进视频（星鉴原版）"
+  }
+ },
+ "version": 0.4
+}

@@ -1,0 +1,29 @@
+{
+ "1": {
+  "class_type": "SAVad",
+  "_meta": {
+   "title": "语音检测（星鉴原版）"
+  },
+  "inputs": {
+   "vad_model": "PanShi-VAD-1.0",
+   "unload_after": true,
+   "max_segment_ms": 15000,
+   "request_id": "",
+   "audio": [
+    "2",
+    0
+   ]
+  }
+ },
+ "2": {
+  "class_type": "LoadAudioFromURLCached_ZHO",
+  "_meta": {
+   "title": "加载音频（Audio Cached）"
+  },
+  "inputs": {
+   "url": "",
+   "filename_prefix": "vad",
+   "force_format": "wav"
+  }
+ }
+}

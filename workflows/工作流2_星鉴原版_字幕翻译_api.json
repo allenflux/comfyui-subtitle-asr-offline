@@ -1,0 +1,50 @@
+{
+ "1": {
+  "class_type": "SubtitleLoadCues",
+  "_meta": {
+   "title": "加载字幕条目（API cues）"
+  },
+  "inputs": {
+   "cues_json": "",
+   "source_language": "zh",
+   "context_json": ""
+  }
+ },
+ "2": {
+  "class_type": "SATranslate",
+  "_meta": {
+   "title": "字幕翻译（星鉴原版）"
+  },
+  "inputs": {
+   "target_languages": "en,ja",
+   "mt_model": "PanShi-MT-1.0",
+   "unload_after": true,
+   "glossary": "",
+   "reference": "",
+   "fit_duration": false,
+   "speech_rates": "",
+   "subtitles": [
+    "1",
+    0
+   ]
+  }
+ },
+ "3": {
+  "class_type": "SubtitleResult",
+  "_meta": {
+   "title": "字幕结果打包（API JSON）"
+  },
+  "inputs": {
+   "mode": "translate",
+   "filename_prefix": "subtitle/translate",
+   "subtitles": [
+    "1",
+    0
+   ],
+   "translations": [
+    "2",
+    0
+   ]
+  }
+ }
+}
