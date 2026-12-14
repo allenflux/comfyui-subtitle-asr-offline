@@ -1,4 +1,4 @@
-# comfyui-subtitle-asr · 接线图册
+# Subtitle ASR · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -17,17 +17,7 @@
 
 工作流标识 `SubtitleLoadCues`　·　菜单 `字幕识别`
 
-```mermaid
-flowchart LR
-    N["加载字幕条目 API cues"]
-    A["cues_json · STRING<br/>source_language · STRING"] -->|必填| N
-    B["context_json · STRING"] -->|可选| N
-    N -->|输出| Z["字幕 · SUBTITLES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![加载字幕条目（API cues） · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -42,17 +32,7 @@ flowchart LR
 
 工作流标识 `SARender`　·　菜单 `字幕识别`
 
-```mermaid
-flowchart LR
-    N["字幕压制 星鉴原版"]
-    A["video_url · STRING<br/>cues_json · STRING<br/>font_size · COMBO<br/>font · COMBO<br/>另有 2 项"] -->|必填| N
-    B["cover_region · STRING<br/>job_id · STRING<br/>cover_source_job_id · STRING"] -->|可选| N
-    N -->|输出| Z["result_json · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![字幕压制（星鉴原版） · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -75,17 +55,7 @@ flowchart LR
 
 工作流标识 `SubtitleResult`　·　菜单 `字幕识别`
 
-```mermaid
-flowchart LR
-    N["字幕结果打包 API JSON"]
-    A["subtitles · SUBTITLES<br/>mode · COMBO<br/>filename_prefix · STRING"] -->|必填| N
-    B["translations · SUBTITLE_TRANSLATIONS"] -->|可选| N
-    N -->|输出| Z["result_json · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![字幕结果打包（API JSON） · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -103,17 +73,7 @@ flowchart LR
 
 工作流标识 `SATranslate`　·　菜单 `字幕识别`
 
-```mermaid
-flowchart LR
-    N["字幕翻译 星鉴原版"]
-    A["subtitles · SUBTITLES<br/>target_languages · STRING<br/>mt_model · COMBO<br/>unload_after · BOOLEAN"] -->|必填| N
-    B["glossary · STRING<br/>reference · STRING<br/>fit_duration · BOOLEAN<br/>speech_rates · STRING<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["译文 · SUBTITLE_TRANSLATIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![字幕翻译（星鉴原版） · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -134,17 +94,7 @@ flowchart LR
 
 工作流标识 `SASubtitleRecognize`　·　菜单 `字幕识别`
 
-```mermaid
-flowchart LR
-    N["字幕识别 星鉴原版"]
-    A["url · STRING<br/>media_type · COMBO<br/>source_language · STRING<br/>hotwords · STRING<br/>另有 13 项"] -->|必填| N
-    B["subtitle_source · COMBO<br/>source_cues · STRING<br/>speakers · BOOLEAN<br/>num_speakers · INT<br/>另有 7 项"] -->|可选| N
-    N -->|输出| Z["字幕 · SUBTITLES<br/>report_json · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![字幕识别（星鉴原版） · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -185,17 +135,7 @@ flowchart LR
 
 工作流标识 `SAVad`　·　菜单 `字幕识别`
 
-```mermaid
-flowchart LR
-    N["语音检测 星鉴原版"]
-    A["audio · AUDIO<br/>vad_model · COMBO<br/>unload_after · BOOLEAN"] -->|必填| N
-    B["max_segment_ms · INT<br/>request_id · STRING"] -->|可选| N
-    N -->|输出| Z["result_json · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![语音检测（星鉴原版） · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

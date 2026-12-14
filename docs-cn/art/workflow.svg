@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="224" viewBox="0 0 960 224" role="img" aria-labelledby="workflow-title workflow-desc" id="workflow-root">
+<title id="workflow-title">使用示例</title>
+<desc id="workflow-desc">载入带对白的视频，识别带时间码的字幕，选择目标语言翻译，导出译文与原文。</desc>
+<defs>
+      <style>#workflow-root .diagram-container { width:100%;overflow-x:auto }
+      @media print {
+#workflow-root .diagram-container { overflow-x:visible }
+}
+      @media (prefers-color-scheme: dark) {
+#workflow-root [fill="#f4f7fb"] { fill:#1b2436 }
+      #workflow-root [stroke="#f4f7fb"] { stroke:#1b2436 }
+      #workflow-root [fill="#1a2744"] { fill:#f4f7fb }
+      #workflow-root [stroke="#1a2744"] { stroke:#f4f7fb }
+      #workflow-root [fill="#1b4f9c"] { fill:#7eb3f0 }
+      #workflow-root [stroke="#1b4f9c"] { stroke:#7eb3f0 }
+      #workflow-root [fill="#3d4f72"] { fill:#b7c3d4 }
+      #workflow-root [fill="#4a6285"] { fill:#8fa0b8 }
+}</style></defs>
+<rect width="100%" height="100%" fill="#f4f7fb" rx="6"/>
+<rect x="40" y="68" width="220" height="40" fill="#1a2744" stroke="none" stroke-width="1" rx="0" fill-opacity="0.045" data-role="rail" data-index="1" data-step="step1"/>
+<text x="150" y="32" text-anchor="middle" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="600" font-size="14" letter-spacing="1.2" fill="#4a6285" data-role="number" data-step="step1">01</text>
+<path d="M150 40v12" fill="none" stroke="#1a2744" stroke-width="1" opacity="0.48" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="150" cy="88" r="30" fill="#f4f7fb" stroke="#1a2744" stroke-width="1.3" data-role="medallion" data-step="step1"/>
+<g aria-hidden="true" transform="translate(135 73) scale(1.25)" fill="none" stroke="#1a2744" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10" /> <path d="M7 20h10" /> <path d="M9 16v4" /> <path d="M15 16v4" /></g>
+<text x="150" y="157" text-anchor="middle" font-family="'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="650" font-size="21" letter-spacing="0" fill="#1a2744" >导入</text>
+<text x="150" y="188" text-anchor="middle" font-family="'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="450" font-size="16" letter-spacing="0" fill="#3d4f72" >载入带对白的视频</text>
+<rect x="260" y="68" width="220" height="40" fill="#1b4f9c" stroke="none" stroke-width="1" rx="0" fill-opacity="0.12" data-role="rail" data-index="2" data-step="step2" data-focal="true"/>
+<path d="M260 68h220M260 108h220" fill="none" stroke="#1b4f9c" stroke-width="1.4" opacity="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="370" y="32" text-anchor="middle" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="600" font-size="14" letter-spacing="1.2" fill="#1b4f9c" data-role="number" data-step="step2">02</text>
+<path d="M370 40v12" fill="none" stroke="#1b4f9c" stroke-width="1" opacity="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="370" cy="88" r="30" fill="#f4f7fb" stroke="#1b4f9c" stroke-width="2" data-role="medallion" data-step="step2" data-focal="true"/>
+<g aria-hidden="true" transform="translate(355 73) scale(1.25)" fill="none" stroke="#1b4f9c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M21 21l-6 -6" /></g>
+<text x="370" y="157" text-anchor="middle" font-family="'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="650" font-size="21" letter-spacing="0" fill="#1b4f9c" >转写</text>
+<text x="370" y="188" text-anchor="middle" font-family="'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="450" font-size="16" letter-spacing="0" fill="#3d4f72" >识别带时间码的字幕</text>
+<rect x="480" y="68" width="220" height="40" fill="#1a2744" stroke="none" stroke-width="1" rx="0" fill-opacity="0.045" data-role="rail" data-index="3" data-step="step3"/>
+<text x="590" y="32" text-anchor="middle" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="600" font-size="14" letter-spacing="1.2" fill="#4a6285" data-role="number" data-step="step3">03</text>
+<path d="M590 40v12" fill="none" stroke="#1a2744" stroke-width="1" opacity="0.48" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="590" cy="88" r="30" fill="#f4f7fb" stroke="#1a2744" stroke-width="1.3" data-role="medallion" data-step="step3"/>
+<g aria-hidden="true" transform="translate(575 73) scale(1.25)" fill="none" stroke="#1a2744" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /> <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></g>
+<text x="590" y="157" text-anchor="middle" font-family="'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="650" font-size="21" letter-spacing="0" fill="#1a2744" >翻译</text>
+<text x="590" y="188" text-anchor="middle" font-family="'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="450" font-size="16" letter-spacing="0" fill="#3d4f72" >选择目标语言翻译</text>
+<rect x="700" y="68" width="220" height="40" fill="#1a2744" stroke="none" stroke-width="1" rx="0" fill-opacity="0.075" data-role="rail" data-index="4" data-step="step4"/>
+<text x="810" y="32" text-anchor="middle" font-family="'Geist Mono',Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace" font-weight="600" font-size="14" letter-spacing="1.2" fill="#4a6285" data-role="number" data-step="step4">04</text>
+<path d="M810 40v12" fill="none" stroke="#1a2744" stroke-width="1" opacity="0.48" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="810" cy="88" r="30" fill="#f4f7fb" stroke="#1a2744" stroke-width="1.3" data-role="medallion" data-step="step4"/>
+<g aria-hidden="true" transform="translate(795 73) scale(1.25)" fill="none" stroke="#1a2744" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /></g>
+<text x="810" y="157" text-anchor="middle" font-family="'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="650" font-size="21" letter-spacing="0" fill="#1a2744" >导出</text>
+<text x="810" y="188" text-anchor="middle" font-family="'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="450" font-size="16" letter-spacing="0" fill="#3d4f72" >导出译文与原文</text>
+<!-- Tabler Icons
+MIT License
+
+Copyright (c) 2020-2026 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+</svg>
