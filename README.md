@@ -1,49 +1,80 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Subtitle ASR · 识别视频对白，生成带时间码的翻译字幕"></h1>
+# Subtitle ASR
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/156-subtitle-cues.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-把语音活动检测、语音识别、字幕翻译和画面渲染串成字幕制作流程。已有带时间码的字幕时，可直接载入字幕条目，从翻译或渲染环节开始。
+## 简介
 
-## 使用示例
+把语音活动检测、语音识别、字幕翻译和画面渲染串成字幕制作流程。
 
-![载入带对白的视频 → 识别带时间码的字幕 → 选择目标语言翻译 → 导出译文与原文](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 检测语音区间并生成逐词时间戳
+- 通过 `hotwords` 提示专名读音和用词
+- 分别限制单条字幕的字数和显示时长
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [字幕结果打包（API JSON）](docs-cn/ports-01.md#node-3) · `mode`  
+  `subtitle` · `translate`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 6 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>从对白生成双语字幕</summary>
+
+从视频对白生成带时间码的字幕，再按目标语言翻译并导出双语文本。手头已有校对过的时间码时，可直接载入字幕条目，从翻译开始。
+
+相关节点　[字幕识别（星鉴原版）](docs-cn/ports-01.md#node-5) · [字幕翻译（星鉴原版）](docs-cn/ports-01.md#node-4) · [字幕结果打包（API JSON）](docs-cn/ports-01.md#node-3)
+
+![从对白生成双语字幕](docs-cn/art/workflow.svg)
+
+![字幕识别（星鉴原版） 接线图](docs-cn/art/node-005.svg)
+
+</details>
+
+<details>
+<summary>导入带时间码的字幕</summary>
+
+从 `cues_json` 读取编号为 `c1` 的英文字幕，起止时间为 `0` 至 `1500` 毫秒。
+
+示例节点　[加载字幕条目（API cues）](docs-cn/ports-01.md#node-1)
+
+![导入带时间码的字幕](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[导入带时间码的字幕 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/156-subtitle-cues.json)
+
+预览文本应包含 `check-caption-156`。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**6** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-subtitle-asr-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **加载字幕条目（API cues）**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `字幕识别（星鉴原版）`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [加载字幕条目（API cues）](docs-cn/ports-01.md#node-1) | `SubtitleLoadCues` | 2 / 1 | `SUBTITLES` |
-| [字幕压制（星鉴原版）](docs-cn/ports-01.md#node-2) | `SARender` | 6 / 3 | `STRING` |
-| [字幕结果打包（API JSON）](docs-cn/ports-01.md#node-3) | `SubtitleResult` | 3 / 1 | `STRING` |
-| [字幕翻译（星鉴原版）](docs-cn/ports-01.md#node-4) | `SATranslate` | 4 / 5 | `SUBTITLE_TRANSLATIONS` |
-| [字幕识别（星鉴原版）](docs-cn/ports-01.md#node-5) | `SASubtitleRecognize` | 17 / 11 | `SUBTITLES` · `STRING` |
-| [语音检测（星鉴原版）](docs-cn/ports-01.md#node-6) | `SAVad` | 3 / 2 | `STRING` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
